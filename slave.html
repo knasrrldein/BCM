@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cycle Manual</title>
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+  
+  /* Tabs container */
+  .tabs {
+    display: flex;
+    border-bottom: 2px solid #ccc;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    background-color: #eecaca;
+    margin-right: 5px;
+    border-radius: 5px 5px 0 0;
+    user-select: none;
+  }
+  .tab.active {
+    background-color: white;
+    font-weight: bold;
+    border-bottom: 2px solid white;
+  }
+  
+  /* Logout button styling */
+  .logout-btn {
+    background-color: #dc3545;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    text-decoration: none;
+    display: inline-block;
+    margin-left: auto;
+    margin-right: 0;
+  }
+  
+  .logout-btn:hover {
+    background-color: #ca2031;
+  }
+  #export-csv:hover {
+    background-color: #4068eb;
+  }
+  #clear-history:hover {
+    background-color:  #ca2031;
+  }
+  
+  /* Tab content */
+  .tab-content {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 0 5px 5px 5px;
+    background-color: white;
+  }
+  /* Step container */
+  .step {
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+  }
+  .step-header {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    cursor: pointer;
+    user-select: none;
+    background-color: #f5eaea;
+    padding: 8px 12px;
+    border-radius: 4px;
+  }
+  .step-fields {
+    display: none;
+    margin-top: 10px;
+  }
+  .field-row {
+    display: flex;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+  .field-label {
+    width: 100px;
+    font-weight: bold;
+  }
+  .field-value {
+    flex-grow: 1;
+    background-color: #f9f9f9;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .field-value.multiline {
+    white-space: pre-wrap;
+    max-height: 100px;
+    overflow-y: auto;
+  }
+  .buttons-row {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    gap: 10px;
+  }
+  button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+  }
+  button.start {
+    background-color: #4CAF50;
+    color: white;
+  }
+  button.end {
+    background-color: #f44336;
+    color: white;
+  }
+  .time-label {
+    font-weight: normal;
+    margin-left: 5px;
+    min-width: 110px;
+  }
+  /* History table */
+  #history-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  #history-table th, #history-table td {
+    border: 1px solid purple;
+    padding: 8px;
+    text-align: left;
+  }
+  #history-table th {
+    background-color: #f0e6ff;
+  }
+  /* History buttons */
+  #export-csv {
+    margin-bottom: 10px;
+  }
+  #clear-history {
+    margin-bottom: 10px;
+  }
+  #clear-history {
+    margin-right: 10px;
+    background-color: #d64a45;
+    color: white;
+    
+  }
+
+  #export-csv {
+    margin-right: 10px;
+    background-color: #5376e9;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<h1>GSM Cycle </h1>
+
+<div class="tabs">
+  <div class="tab active" data-tab="test-cycle">Test Cycle</div>
+  <div class="tab" data-tab="real-cycle">Real Cycle</div>
+  <div class="tab" data-tab="deliver-fs">Deliver FS</div>
+  <div class="tab" data-tab="history">History</div>
+  <a href="index.html" class="logout-btn">Logout</a> 
+  
+</div>
+<!-- /////////////////////////////////////////  TEST CYCLE //////////////////////////////////////////-->
+
+<div id="test-cycle" class="tab-content">
+  <div class="step" data-step="IMP step">
+    <div class="step-header">  IMP step</div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  N/A </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   Confirm with Kareem before any step  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  Confirm with Kareem before any step  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Restart RDH  ">
+    <div class="step-header"> Restart RDH  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billapp01 &amp; Billapp02</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">cd /BSCS_WORK/WORK/CTRL </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">  Follow Input and Description</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">1) Billapp01 :
+a) Remove the control files
+• cd /BSCS_WORK/WORK/CTRL
+• rm RDH*.pid
+b) Wait for the rdh processes to be down by running the below command and ensure it returned with zero
+• ps -ef | grep rdh | grep -v grep | wc -l
+c) Start the rdh by below steps:
+• SVRequest run RDH_UDMAP
+• SVRequest run RDH_BILL
+
+2) Billapp02:
+a) Remove the control files
+• cd /BSCS_WORK/WORK/CTRL
+• rm RDH*
+b) Wait for the rdh processes to be down by running the below command and ensure it returned with zero
+• ps -ef | grep rdh | grep -v grep | wc -l
+c) Start the rdh by below steps
+• nohup rdh -bch &
+• nohup rdh -udmap &
+
+**Note: if the RDH processes still up after removing the control files for more than 5 minutes, please kill the process by following the below steps
+1) get the process ID (highlighted below)
+• ps -ef | grep rdh | grep -v grep
+
+
+2) kill the proceses by using the below command (replace PID_1 & PID_2 ) with the numbers retirved like highlighted above.
+kill -9 PID_I PID_2</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="BCH Handler ">
+    <div class="step-header"> BCH Handler </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  /BSCS_WORK/NK_OPT_SCRIPTS/ALU_BIN/BCH_PARAGEN  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">  customer_history_package.sh  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Update Customer Data  ">
+    <div class="step-header"> Update Customer Data  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   $BSCS_NK_SCRIPT/ALU_BIN/contact_correction    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    correct.ksh (cycle number)  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">   log will be created on /tmp on BillDB server
+                e.g. : data_correction_160214105121.lst  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Restore XMLs   ">
+    <div class="step-header"> Restore XMLs   </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing 01 </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    cd /BSCS_WORK/WORK/ALU_BIN/BCH_XML_BACKUP/    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    bch_call_fwd_xml.sh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  Run script and choose 1 before Starting Batch 1 </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+    
+  </div>
+  <div class="step" data-step="Batch 1 BY UC4  ">
+    <div class="step-header"> Batch 1 BY UC4  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">UC4 </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   uc4-----> Explorer-----> BILLING_R18_UPGRADE_NEW_JOBS ----> BATCHES ----> RUN ( JOBP.BATCH1.R18 )   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    JOBP.BATCH1.R18    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">   $BSCS_WORKDIR/ALU_LOG/LAMIG/lamig_20091112114339.log  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  Migrates the large accounts
+update for column combo01 in table INFO_CONTR_COMBO from the data found in column combo18 in
+table INFO_CUST_COMBO
+Some Information:
+The domain requested to exclude some rateplans and service package from Tariff Updating
+Tool. Currently connector service package is excluded from the tariff updating tool Modifaction will affect the following sp:-
+1-Tariff Updating Tool should exclude connector 2000 and Smart connector service packages.
+2-Tariff Updating Tool should exclude Business 25 service package. 
+
+- to Check if Control Group finished and monitor the progress, use the following queries :
+
+
+check the 5 stages by the following query change block_id from 1 to 5 :
+
+select * from NK_CG_BLOCK_VS_SQL
+where block_id =1
+
+check the overall Control group progress :
+
+select * from NK_CG_BLOCK_MASTER </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+    <div class="step" data-step="Send NEW Zipcode File">
+    <div class="step-header"> Send NEW Zipcode File </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    cd $BSCS_NK_SCRIPT/ALU_BIN/users/Hussein/Billing_UTL/Send_ZipCode    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    Send_New_extract.sh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">  EX: FULL_EXTRACT_NEW_03-31-01-2018.txt  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">  Description  </div>
+        <div class="field-value multiline"> Sending manually The Zip Code Output to First Service, after UC4 Generate the zip code file</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="step" data-step="Credit_Limit">
+    <div class="step-header"> Credit_Limit </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">cxsoi1 10.11.213.52 >
+          Must Run @ 23:45 PLEASE READ Descreption CARFULLY
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    /BSCS_WORK/WORK/ALU_BIN/CREDIT_LIMIT/Contract_Credit_Limit     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    Weekly_script.sh     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  First Stop RLH @ 23:45
+Then run the below script after 00:00 NOT BEFORE !!!!!
+Path: /BSCS_WORK/WORK/ALU_BIN/CREDIT_LIMIT/Contract_Credit_Limit
+Script: Weekly_script.sh
+Server : cxsoi1 (10.11.213.52)
+
+Then Star RLH after the script is finished  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Check offer on Kabira & EAI (Important Step @ 21:00 & must finish @ 22:00))   ">
+    <div class="step-header"> Check offer on Kabira & EAI (Important Step @ 21:00 & must finish @ 22:00))   </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">EAI & Kabira </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    cd /exec/applis/bullkpsa_G2R0C0/provMbl/DATA/OFFER483/OUTPUT/    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    ./runme.sh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  A- handling EAI Offer on EAI site 2 (10.115.35.16 M_WM8_PROD/M_WM8_Prod) datebase (toad):
+
+should run @21:00 before Batch 2 and finish before 22:00
+--------------------------------
+
+run the below query:
+
+
+
+SELECT EI_REQUEST_STATUS, COUNT (*)
+FROM ei_svc_staging
+WHERE EI_BUSINESS_SERVICE = 'MigrationIssue'
+AND TRUNC (EI_PRCS_COMPL_STMP) = TRUNC (SYSDATE)
+GROUP BY EI_REQUEST_STATUS
+
+
+
+if no data returns call EAI Oncall to check the EAI Scheduler.
+
+if data returns check the following:
+
+all requests must be in status 30, otherwise run the below update query :
+
+
+Update ei_svc_staging set status = '10'
+WHERE EI_BUSINESS_SERVICE = 'MigrationIssue'
+AND TRUNC (EI_PRCS_COMPL_STMP) = TRUNC (SYSDATE)
+And EI_REQUEST_STATUS <> '30'
+
+
+keep monitoring till all requests updated with status 30,
+if after the update query not all requests in status 30, please call EAI Oncall and send them mail with query output.
+
+
+B- handling Kabira Offer / Go to kabira NODE 2 (10.1.129.130 mobinil_G2R0C0/mobinil )after the UC4 job offer 483 finishes ( probably after 9 PM ) :
+
+
+check if all are successeeded by running :
+
+path : cd /exec/applis/bullkpsa_G2R0C0/provMbl/DATA/OFFER483/OUTPUT/
+script : ./runme.sh
+
+If NOK is more than 0 please call support team. </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Stop BGH GSM  ">
+    <div class="step-header"> Stop BGH GSM  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Bill App01 && App02 </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    /BSCS_WORK/WORK/ALU_BIN/Pre-BGH-GSM  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    Stop_bghgsm.ksh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  Stop all BGH Process Check BGH STOP BY :
+
+psa BGH
+
+should be no process found.   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Batch 2 By UC4  ">
+    <div class="step-header"> Batch 2 By UC4  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">UC4 </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  uc4-----> Explorer-----> BILLING_R18_UPGRADE_NEW_JOBS ----> BATCHES ----> RUN ( JOBP.BATCH2.R18 )     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   JOBP.BATCH2.R18    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> this batch contains many jobs so please monitor on uc4</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+    <div class="step" data-step="Send The ZipCode Files  ">
+    <div class="step-header"> Send The ZipCode Files  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  cd $BSCS_NK_SCRIPT/ALU_BIN/users/Hussein/Billing_UTL/Send_ZipCode    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    Full_Extract_send.sh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">after zip file generating >  Send the 4 zipcode files to FS  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Send Real PEC error file Manual Step NOT UC4   ">
+    <div class="step-header"> Send Real PEC error file Manual Step NOT UC4   </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    cd $BSCS_NK_SCRIPT/ALU_BIN/PEC_ERROR    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    PEC_ERROR_GEN.sh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  After PEC Step Finishes successfully   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="step" data-step="BATCH3 PART1 BY UC4  ">
+    <div class="step-header"> BATCH3 PART1 BY UC4  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">UC4 </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">     uc4-----> Explorer-----> BILLING_R18_UPGRADE_NEW_JOBS ----> BATCHES ----> RUN ( JOBP.BATCH3_Part1.R18 )    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    JOBP.BATCH3_PART1.R18   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">this batch contains many jobs so please monitor on uc4 </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+    <div class="step" data-step="SMS ALUENGINE  ">
+    <div class="step-header"> SMS ALUENGINE  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    $BSCS_WORKDIR/ALU_BIN/SMS_ALUENGINE    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    SMS_ALUENGINE_START.ksh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="ALUENGINE  ">
+    <div class="step-header"> ALUENGINE  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">UC4 </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  $BSCS_WORKDIR/ALU_BIN/ALUENGINE    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">  By uc4  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">   $BSCS_WORKDIR/ALU_LOG/ALUENGINE/Log/ALUEngine_.log  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> USE the Following Queries in Description to check on ALU_ENGING while its running and after finish :
+            **Promotions Currently Running
+select promo_desc, count(*), min(start_run)
+from alu_promo_config
+where process_status <> 'EXPIRED'
+and end_run is null
+and valid_from <= sysdate
+and (valid_to >= sysdate or valid_to is null)
+group by promo_desc
+order by 3
+
+-------Run This While ALU_Engine Running To Catch Any Error:
+
+select handle_id from alu_promo_config where process_status = 'FAILED'
+
+-------The below query should return ZERO & if it returned any other value a case should be opened on Operations Support.
+
+select a.assign_date failure_date, decode (a.status,'F','Failure in '||b.promo_desc ||' Promotion',a.status) Failure
+from alu_promo_assign_hist a, alu_promo_config b
+where status = 'F'
+and customer_id is null
+and trunc(assign_date) = trunc(sysdate)
+and a.handle_id = b.handle_id
+
+
+----- Statistics for Finished Promotions .
+
+select promo_desc, count(promo_desc) , min(start_run), max(end_run), process_status
+from alu_promo_config
+where process_status <> 'EXPIRED'
+and end_run is not null
+and valid_from <= sysdate
+and (valid_to > sysdate OR VALID_TO IS NULL)
+and end_run between trunc(sysdate-1) and trunc(sysdate+1)
+group by promo_desc, process_status
+order by 4 desc
+
+--- Billcycle Check promotions didnt run
+select promo_desc PROMO_DIDNOT_RUN, count(*) NO_OF_PROCESSES, min(last_run) LAST_RAN,process_status STATUS
+from alu_promo_config
+where process_status <> 'EXPIRED' and
+trunc(start_run) < to_date('12102015','ddmmyyyy') --- ALUENGINE Run DATE
+and valid_from <= sysdate
+and (valid_to >= sysdate or valid_to is null)
+group by promo_desc,process_status
+order by 3   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="BackUp ALUENGINE   ">
+    <div class="step-header"> BackUp ALUENGINE   </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing DB >>after Aluengine finishs</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    DB  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   insert  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">   run this Querey after Aluengine finishs to bakup the data then click commit.
+
+INSERT INTO ALU_PROMO_CONFIG_bkp
+SELECT *
+FROM ALU_PROMO_CONFIG  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="step" data-step="BATCH 3 Part 2 BY UC4 ">
+    <div class="step-header"> BATCH 3 Part 2 BY UC4  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">UC4 </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  UC4  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> Will send by mail</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /////////////////////////////////////////  REAL CYCLE //////////////////////////////////////////-->
+<div id="real-cycle" class="tab-content" style="display:none;">
+  <div class="step" data-step="BCH Handler ">
+    <div class="step-header"> BCH Handler </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    /BSCS_WORK/NK_OPT_SCRIPTS/ALU_BIN/BCH_PARAGEN    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    sqlplus sysadm/sysadm @customer_history_package.sql    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> Should Run Before BCH</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Stop BGH ">
+    <div class="step-header"> Stop BGH  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billapp01 & Billapp02</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    /BSCS_WORK/WORK/ALU_BIN/Pre-BGH-GSM      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">  Stop_bghgsm.ksh     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">Stop all BGH Process Check BGH STOP BY :
+
+psa BGH
+
+should be no process found.   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="FULL DATABASE BACKUP ">
+    <div class="step-header"> FULL DATABASE BACKUP </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value"></div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">  call area owner to perform full database backup before BCH  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">call area owner to perform full database backup before BCH </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="HOLDBILL  ">
+    <div class="step-header"> HOLDBILL  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">     $BSCS_NK_SCRIPT/ALU_BIN/HOLDBILL     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   get_Hold_Bill.sh (cycle number) </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">$BSCS_NK_LOG/ALU_LOG/HOLDBILL/HOLD_Cust_$bc_$DD.log <br>
+$BSCS_NK_WORK/ALU_WORK/HOLDBILL/OUTPUT/HOLD_Cus.lst </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  script + bill Cycle number   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="CHECK BCH_PROCESS_CUST is empty  ">
+    <div class="step-header"> CHECK BCH_PROCESS_CUST is empty  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing DB</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   Billing DB   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   select * from bch_process_cust   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">Enter in Bscs DB and check that
+bch_process_cust & bch_process are empty by this select statement :
+"select * from bch_process_cust" ,
+"select * from bch_process"
+
+AND if found any data please call the Support Oncall to clear them.  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Check Queue before BCH  ">
+    <div class="step-header"> Check Queue before BCH  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value"> any path </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   dmh -q 43 </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">run this command
+dmh -q 43
+
+see image :
+The output should be zero in the messages section, if else please open case on operation support to clean up the Queue before running the BCH
+
+\\mob-fs-01\Operations\ALL_SO_TASKS\OPERATORS\Billing\BillCycle\0_Cycle Manual_IX\images\dmh-43.jpg   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Check if the UCH is still running   ">
+    <div class="step-header"> Check if the UCH is still running   </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  Any Path    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   ps -ef | grep UCH   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">Check if the UCH is still running or not, if it's still running Hold the BCH and don’t run it untill the UCH finished
+"we have to open case with operation support if the UCH exceeds 2 hours "  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Check IF DCH is Still Running on the Production  ">
+    <div class="step-header"> Check IF DCH is Still Running on the Production  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   Any path   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    ps -ef |grep -i dch_pre_*  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">   First check whether ( dch_pre_script.sh ) running or not by using ps -ef |grep -i dch_pre_*
+
+If it’s Running : then stop the Jobplan (JOBP.RUN_DCH in BILLING_IX\RUN_DCH ) on UC4 to kill the script, then grep again on unix by using ps –ef |grep –I dch_pre_* if still up call mohamed hammam .
+If Not Procceed with the BCH  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Wrong Data Update     ">
+    <div class="step-header"> Wrong Data Update     </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">     cd $BSCS_NK_SCRIPT/ALU_BIN/DOC1_CUST_INFO_UPD     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   doc1_customer_info_update.sh   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">  • Log/error path: $BSCS_NK_LOG/ALU_LOG/DOC1_CUST_INFO_UPD Make sure no errors appeared ‘Total Errors --> 0’.
+• Output path: $BSCS_NK_WORK/ALU_WORK/$SCRIPT_DIR/OUTPUT  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">this Step is to update the Customers Data in CCONTACT_ALL by set space between Arabic and English if found, to avoid Doc1 Crash.  
+</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Update Ccontact_all  ">
+    <div class="step-header"> Update Ccontact_all  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing DB</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    DB  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value"> Query</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">put how many rows updated in the follow up  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">update fields with space :
+-------------------------------
+
+update ccontact_all set cczip = '-', ccline6 = '-'
+where ccline6 like '% %'
+
+update fields with Arabic :
+------------------------
+
+update ccontact_all set cczip = '-', ccline6 = '-'
+where ccline6 between '?' and '?'
+
+ (don't forget to commit)  <br>Update Ccontact_all with - instead of null and bad language   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Check Number of Sessions before run BCH ">
+    <div class="step-header"> Check Number of Sessions before run BCH </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   Any path   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   dmh -c | awk '{print $2}' | sort -u | grep -v CLIENT_ID | wc -l    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  if the number is above 10000 open case with operations support to handle before run the BCH  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Backup_BCH_History_Table ">
+    <div class="step-header"> Backup_BCH_History_Table </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value"> $BSCS_NK_SCRIPT/ALU_BIN/GSM_BC       </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">  bch_cust_history.sh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  Should Finish before starting BCH   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="SMS_REAL_BCH_START    ">
+    <div class="step-header"> SMS_REAL_BCH_START   </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  $BSCS_NK_SCRIPT/ALU_BIN/SMS_REAL_BCH_START        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">  SMS_REAL_BCH_STARTED.ksh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="IMP Step before BCH ">
+    <div class="step-header"> IMP Step before BCH </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billig DB</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    Billig DB    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     select parameter from billing_config where billing_config_id = 16      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">   If the return is not 0, hold and contact on call ( must be zerooo )  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> Should Run Before BCH</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="REAL BCH ">
+    <div class="step-header"> REAL BCH Run ( Ckeck With Kareem )</div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billig </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   cd $BSCS_NK_SCRIPT/ALU_BIN/BCH_PARAGEN    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">       BCH_PARAMETER_v2.2.sh      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">   Script Will show the Command with the current cycle parameter review it with KAREEM, Then use YES uppercase to continue with the cycle.     </div>
+      </div>
+      <div class="field-row"> 
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  (1) Please Go Check the Inserted and Dropped by Running this Querey:
+
+=============================================
+
+select count(*),customer_process_status
+from bch_process_cust
+group by customer_process_status;
+
+============================================
+
+2- Note: if there are any Inserted or Dropped Customers Please Open case On Support and wait till they reply.
+
+Then rerun the BCH Command as follows:
+
+A- Re-Run Command For BCH will Be :
+
+nohup pbch.sh -C & -------------> get the billseqno from bch_process_cust table. by running the following :
+
+B- select count(*),billseqno from bch_process_cust
+group by billseqno ;
+
+C- if you found more than billseqno call Area Owner  
+
+Command ex. nohup pbch.sh -C23587 &  change to current billseqno
+
+After Command finish running, Run step (1) query, the Table bch_process_cust should be totaly empty "No Data In IT".
+if there is still any data please repeat step (2a,2b,2c) until the table is empty.
+
+********************************************************************************
+
+To Check the BCH Finished Successfully after table is empty.
+
+********************************************************************************
+
+** Run THESE 2 Quereies TO Make Sure That BCH Finished Successfully **
+
+select * from BILLING_STATISTIC
+WHERE record_entry_date = to_date('15/02/2026','dd/mm/yyyy') -- change to cycle date
+
+*********************************************************************************
+
+select * from billcycle_definition
+where billcycle = '01' -- change to cycle number
+
+--Note: The OutPut (LAST_RUN_DATE should = Cycle End Date) , (BCH_RUN_DATE Should = Next Cycle End Date).
+
+*********************************************************************************
+if they're not updated call Kareem
+********************************************************************************* 
+</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+    <div class="step" data-step="BCH MONITORING TOOL ">
+    <div class="step-header"> BCH MONITORING TOOL </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billig </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      $BSCS_NK_SCRIPT/ALU_BIN/BCH_MON     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      BCH_MON.sh      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> Should Run in Parallel WITH BCH  
+ This Tool Will send you an email with full instructions on how to handle the BCH after finish.
+
+in case you will resume the BCH or you'll rerun it again, use the resumable command :
+
+pbch.sh -C -------------> get the billseqno from bch_process_customer table for dropped or crashed customers "the C in the Command must be uppercase "
+
+pbch.sh -C4455</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="BCH Second Part ">
+    <div class="step-header"> BCH Second Part </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing App2</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  $BSCS_NK_SCRIPT/ALU_BIN/BCH_PARAGEN      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    bch_injection.sh        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">   bch_injection.sh "Bill seqno"
+
+the Script should run on Billing APP2
+
+get the Billseqno from :
+
+psa bch on App1 
+</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Check the dropped customers from Real BCH ">
+    <div class="step-header"> Check the dropped customers from Real BCH </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing DB</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    Billing DB    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     Read Description    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">     bch_process_cust Should be empty     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">    Please Go Check the Inserted and Dropped by Running this Querey:
+
+=============================================
+
+select count(*),customer_process_status
+from bch_process_cust
+group by customer_process_status;
+
+============================================
+
+2- Note: if there are any Inserted or Dropped Customers Please Open case On Support and wait till they reply.
+
+Then rerun the BCH Command as follows:
+
+A- Re-Run Command For BCH will Be :
+
+nohup pbch.sh -C & -------------> get the billseqno from bch_process_cust table. by running the following :
+
+B- select count(*),billseqno from bch_process_cust
+group by billseqno ;
+
+C- if you found more than billseqno call Area Owner "Hussein"
+
+Command ex. nohup pbch.sh -C23587 &
+
+After Command finish running, Run step (1) query, the Table bch_process_cust should be totaly empty "No Data In IT".
+if there is still any data please repeat step (2a,2b,2c) until the table is empty.
+
+********************************************************************************
+
+To Check the BCH Finished Successfully after table is empty.
+
+********************************************************************************
+
+** Run THESE 2 Quereies TO Make Sure That BCH Finished Successfully **
+
+select * from bch_history_table
+where billcycle = '02' --current BC
+and trunc(lrstart)=to_date('22072010','ddmmyyyy')
+order by 2 desc
+
+--Note: change to current BC date ('22072010','ddmmyyyy'), The OutPut Must Be The Current Cycle whith Updated Revenue.
+
+*********************************************************************************
+
+select * from billcycle_definition
+where billcycle = '02'
+
+--Note: change to current BC, The OutPut (LAST_RUN_DATE should = Cycle End Date) , (BCH_RUN_DATE Should = Next Cycle End Date).
+
+*********************************************************************************
+if they're not updated call Hussein
+*********************************************************************************
+</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Get Number Of BCH Customers ">
+    <div class="step-header"> Get Number Of BCH Customers </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing DB</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">     Cycle Parameters Tab in billcycle manual    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     Read Descreption </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">    Open the Billcycle Parameter button (look up), then put the number of BCH you get from the query in BCH field and save.   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  select /*parallel(10)*/
+'Number of BCH invoices = '|| count(1)
+from dr_documents d , billing_Account c
+where d.DR_ADDRESSEE_CUSTOMER_ID=C.CUSTOMER_ID
+and CSBILLMEDIUM <> 9 and PRIMARY_FLAG='X'
+and dr_ass_doc_type_ass_doc_type = 'INV'
+and dr_ass_doc_type_bill_cycle = '01' --update BC Number
+and dr_ass_doc_type_bill_purpose = 'BC'
+and dr_ass_doc_type_gen_purpose = 'REG'
+and dr_docu_type_doc_format like 'XML'
+and trunc(dr_ass_doc_mn_date_timestamp + dr_ass_doc_mn_date_time_offset/24/60/60) = to_date('15/02/2026','dd/mm/yyyy') --update BC date
+and D.DR_REQUEST_ASS_DOC_REQUEST_ID='160132437' --update billseqno
+  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="BC REVENUE ">
+    <div class="step-header"> BC REVENUE After BCH Finished</div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing DB</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    Billing DB    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     Read Descreption     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">   run the below query and check that (LRSTART) is updated with current BC, then put the amount in BC parameter--> BC Revenue and save
+***************
+
+
+select B.BILL_PERIOD_END_DATE , to_char(BILLED_AMOUNT, '999,999,999.99') as Revenue ,
+B.BILLCYCLE , B.ENTRY_DATE as Run_date, BILLING_FINISH_DATE as finish_date, A.INVOICES_CREATED_NUM as BCH_COUNT
+from BILLING_STATISTIC a, mpulkixd b
+where a.billseqno = B.BILLSEQNO
+--and trunc(BILLING_FINISH_DATE) <= TRUNC(SYSDATE, 'month')
+and b.BILLCYCLE = 01
+and B.BILLCYCLE is not null
+and B.BILL_PERIOD_END_DATE = to_date('15/02/2026','dd/mm/yyyy') -- change to cycle date
+order by 1 desc  
+</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Backup XMLS  ">
+    <div class="step-header"> Backup XMLS (very Important) After BCH Finished Successfully </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    cd /BSCS_WORK/WORK/ALU_BIN/BCH_XML_BACKUP    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      bch_call_fwd_xml.sh      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">   BCH Must Be Finished Successfully Before Running This Script.
+
+Run Script : then Choose #0 from the menu
+
+P.S : leave it running and Continue other Steps   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Add Loyalty ">
+    <div class="step-header"> Add Loyalty  (After BCH Finished Successfully) </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      cd /BSCS_WORK/NK_OPT_SCRIPTS/LoyaltyScript      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">       LoyaltyScript.sh       </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> Should Run After BCH is finished </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="step" data-step="Run BGH Real ">
+    <div class="step-header"> Run BGH Real </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    cd $BSCS_NK_SCRIPT/ALU_BIN/DOC1/doc1m/doc1mob6/script   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">       run_doc1_neo_6.ksh     >> then choose #2     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">     output : $BSCS_WORKDIR/BGH/PRINT/INV*     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> output will be generated under $BSCS_WORKDIR/BGH/PRINT/INV*
+you can also count the number of BGH generated by this command:
+
+find INV*_0 -type f -name "*.BGH" | wc -l
+
+also check from DB by the Following Query :
+
+select 'Number of BGH = '|| count(1)
+from BGH_BILL_IMAGE_REF f , billing_account c
+where f.cust_id=c.customer_id
+and CSBILLMEDIUM <> 9 and PRIMARY_FLAG='X'
+and BI_TYPE='INV' and BILL_CYCLE= '01' -- billcycle Number
+and BILL_MODE='REG'
+and REQUEST_ID='160132437' --billseqno
+and trunc(BI_DATE) >= to_date('15022026','ddmmyyyy') -- change to BC date
+</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+    <div class="step" data-step="SMS REVENUE ">
+    <div class="step-header"> SMS REVENUE </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      cd $BSCS_NK_SCRIPT/ALU_BIN/SMS_REVENUE     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      SMS_Reven_v2.0.sh      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After BGH
+            Only Run This Step From 9:00 to 17:00 Not Before That or After.
+
+Script Will ask You To Confirm with Cycle Owner before Press YES uppercase.  
+        </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="IOH  ">
+    <div class="step-header"> IOH  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">     \\mob-fs-01\SOM\ORB\PDFs\FIN\IOH (TM.TOT.MANTSK.FIN033.V2.0).pdf      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      See instruction Manual     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> after BCH</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="step" data-step="Post BGH ">
+    <div class="step-header"> Post BGH  (Run After BGH is Finished Successfully & Before DOC1) </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">     /BSCS_WORK/NK_OPT_WORK/ALU_WORK/PostBGH     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      Post_BGH.sh      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> Run After BGH is Finished Successfully & Before DOC1</div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Run DOC1 ">
+    <div class="step-header"> Run DOC1 </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      cd $BSCS_NK_SCRIPT/ALU_BIN/DOC1/doc1m/doc1mob6/script     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    run_doc1_neo_6.ksh    >> then   Choose Step #18    </div>
+      </div>
+      <div class="field-row"> 
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">  Choose Step #18) Run/Resume Doc1 PS-PDF-CDBILL V6 </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+    <div class="step" data-step="Counting Invoices Made by DOC1 ">
+    <div class="step-header"> Counting Invoices Made by DOC1 </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">     $BSCS_NK_SCRIPT/ALU_BIN/DOC1/doc1m/doc1mob6/script     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     run_doc1_neo_6.ksh    >> then  Choose option 19 “Get Doc1 statistics V6”        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">     Please Fill in the Follow up Sheet   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">   Should be equal BCH count else HOLD and inform area owner    </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Bill image file system  ">
+    <div class="step-header"> Bill image file system  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    any Path    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    df -h    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Note</div>
+        <div class="field-value">   Before Doc1 Upload   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">Please check /BSCS_BILL file system before Doc1 Upload , if 88% or more please hold doc1 upload and send mail to unix & Billing support then call unix on call to handle it and continue with the parallel steps normally.     </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="DOC_1 Upload  ">
+    <div class="step-header"> DOC_1 Upload  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      $BSCS_NK_SCRIPT/ALU_BIN/users/Hussein/Billing_UTL/DOC_UP     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     DOC1_Upload.sh    >> then enter Cycle End Date then BC Number  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> parallel with Delivery invoices 
+           Please check /BSCS_BILL file system before the running if 88% or more please hold and send mail to unix & Billing support and call unix on call to handle it and continue with the parallel steps normally.
+
+Script will ask you first to enter "BC End Date"
+then the script will ask you to enter the BC you need to upload, LDN or GSM UpperCase. please Enter GSM
+        </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Check Trash  ">
+    <div class="step-header"> Check Trash  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  /BSCS_WORK/WORK/BGH/DOC1/OUT6/Trash     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">  ls |wc -l      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">   should be zero else Hold all steps after DOC1 upload and inform area owner </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="step" data-step="Pre_Billsms  ">
+    <div class="step-header"> Pre_Billsms  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   /BSCS_WORK/WORK/ALU_WORK/GENERIC_BILL_SMS   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      nohup run_generic_bill_sms_tool.sh &     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Note</div>
+        <div class="field-value">  Should run Before BillSMS & after DOC1 Upload is finished  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> Run Time ( cycle end date + 4 days) @ 11:00:00 AM
+MNP & PREMIER_INSTALLMENT
+monitor by psa billsms
+   </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+    <div class="step" data-step="GENERIC_BillSMS SMS  ">
+    <div class="step-header"> GENERIC_BillSMS SMS  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  /BSCS_WORK/NK_OPT_SCRIPTS/ALU_BIN/GENERIC_SMS      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    GENERIC_SMS.ksh        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">   Aftr pre_BillSMS is finished </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="step" data-step="BILLSMS ">
+    <div class="step-header"> BILLSMS </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label"> Note </div>
+        <div class="field-value"> Check Before BillSMS </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   /BSCS_WORK/WORK/BGH/PRINT    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value"> find INV20260201*_0 -type f -name '*.BGH' | wc -l  >>change the date to BCH run date   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value">the output should equal to BCH count
+otherwise call Kareem
+     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">log</div>
+        <div class="field-value multiline">    </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+    <div class="step" data-step="BillSMS RUN TIME ">
+    <div class="step-header"> BillSMS RUN TIME </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  See Descreption !!!! </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    N/A    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     N/A      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value"> Run Time ( Cycle end date + 5 days ) @ 6 PM only if DOC1 UPLOAD FINSHED SUCCESSFULLY     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">log</div>
+        <div class="field-value multiline">  </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Run BILLSMS ">
+    <div class="step-header"> Run BillSMS </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  $BSCS_WORKDIR/ALU_BIN/BILLSMS      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">   nohup billsms.sh &     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Descreption</div>
+        <div class="field-value">  to monitor use ( psa billsms )  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Billsms Check </div>
+        <div class="field-value multiline">  /BSCS_WORK/NK_OPT_SCRIPTS/ALU_BIN/users/Hussein/Billing_UTL_R2/BILLSMS_Check
+BILLSMS_Check.sh ( Enter the date of the previous cycle )
+
+if error appears call area Owner  
+    </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="step" data-step="Update Null PostScripts name   ">
+    <div class="step-header"> Update Null PostScripts name   </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After doc1 finish </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">     $BSCS_NK_SCRIPT/ALU_BIN/Update_Null_Filename   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    Update_Filename.sh    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">    after running the script the output of the following command on" /workdata/WORK/BGH/DOC1/OUT6/Ps/DEFAULT " should be zero
+             ls -ltr *-*  
+      </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Update CDBill Name  ">
+    <div class="step-header"> Update CDBill Name  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing </div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After Doc1 Finished </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      $BSCS_NK_SCRIPT/ALU_BIN/updateCDBILLname     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      update_CDBILL_name.sh       </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Create Cycle INDEX  ">
+    <div class="step-header"> Create Cycle INDEX  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01 </div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After Doc1 Finished Continue With PS Generate in Parallel </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">  $BSCS_NK_SCRIPT/ALU_BIN/DOC1/doc1m/doc1mob6/script     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    run_doc1_neo_6.ksh         </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Input</div>
+        <div class="field-value">   choose Step #20)Create Index Files  &  script ask to put billcycle number & billcycle end date     </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="BGH PS Invoices    ">
+    <div class="step-header"> BGH PS Invoices    </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After Doc1 Finished & Parallel with Create Cycle INDEX </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      $BSCS_NK_SCRIPT/ALU_BIN/DOC1/doc1m/doc1mob6/script     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">       run_doc1_neo_6.ksh       </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Input</div>
+        <div class="field-value multiline">  choose Step #7)Process PS
+
+Script Will Ask User to choose from 2 options :- Please choose option 2
+
+it will ask for Cycle Number (enter cycle number) & Destination Directory for copying in Format BGHyyyymmdd (EX:BGH20250201) </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Compress PS Invoices [Post Script Files]  ">
+    <div class="step-header"> Compress PS Invoices [Post Script Files] </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After BGH PS Invoices Finished </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      $BSCS_NK_SCRIPT/ALU_BIN/DOC1/doc1m/doc1mob6/script     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     run_doc1_neo_6.ksh       </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Input</div>
+        <div class="field-value multiline">     choose Step #7)Process PS
+
+after option 2 finish for step #7
+Script Will Ask User to choose from 3 option :- Please choose option 3) compress ps    </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Check Default Directory  ">
+    <div class="step-header"> Check Default Directory  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing01 </div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> after PS Generation and compression </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      $BSCS_WORKDIR/BGH/DOC1/OUT6/Ps/DEFAULT     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      ls -ltr     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value"> should be zerooo , if any data found please call Kareem      </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="CD-Bills Invoices Generation & Compression [PDF Files]  ">
+    <div class="step-header"> CD-Bills Invoices Generation & Compression [PDF Files]  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> after PS Generation and compression </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">    $BSCS_NK_SCRIPT/ALU_BIN/DOC1/doc1m/doc1mob6/script   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      run_doc1_neo_6.ksh      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Input</div>
+        <div class="field-value multiline">  choose option 8) * CD-Bills Invoices Generation & Compression '
+
+After Run it open another session and grep on the Comperssion Process by Command ' ps -ef | grep -I gtar '
+
+wait until all compression processes are done, then start the next step       </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Generate Delivery Form and Send it To FS ">
+    <div class="step-header"> Generate Delivery Form and Send it To FS </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After CD-Bills Invoices Generation & Compression finished </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">       $BSCS_NK_SCRIPT/ALU_BIN/DeliveryFormGenerator      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      Delivery_Form_Gen_Send.ksh        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Input</div>
+        <div class="field-value multiline">    Script Will Ask User To Put billcycle number (Enter cycle number)
+Then billcycle End Date ddmmyyyy .      </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /////////////////////////////////////////  Delivery FS //////////////////////////////////////////-->
+
+<div id="deliver-fs" class="tab-content" style="display:none;">
+  <div class="step" data-step="Create Cycle Paths on FW & FIRST  ">
+    <div class="step-header"> Create Cycle Paths on FW & FIRST  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing01 </div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> run the script to enter the menu, then press 1.
+
+this will create the needed directory structure on both servers (FW & First) then it will send the Index Files   </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      /BSCS_WORK/NK_OPT_SCRIPTS/ALU_BIN/users/Hussein/Billing_UTL/FS_FTP     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      FS_FTP.sh       </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Input</div>
+        <div class="field-value multiline">    script will ask for BC no. (Enter cycle #)
+then it will ask for the source directory
+BGHyyyymmdd (EX: BGH20250201),
+this is the same directory name where you created the PS & CDBILL.
+run the script to enter the menu, then press 1.     </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Send Post Scripts To FW ">
+    <div class="step-header"> Send Post Scripts To FW </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After step 1 finished </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      /BSCS_WORK/NK_OPT_SCRIPTS/ALU_BIN/users/Hussein/Billing_UTL/FS_FTP     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">     FS_FTP.sh      </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">      </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Send PS to FS  ">
+    <div class="step-header"> Send PS to FS  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing01 </div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After Step 2 finished & parallel with step #4 </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      /BSCS_WORK/NK_OPT_SCRIPTS/ALU_BIN/users/Hussein/Billing_UTL/FS_FTP     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">    FS_FTP.sh       </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Input</div>
+        <div class="field-value">   Chose 3 to send the PS To FS       </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Send CDBILL To FW  ">
+    <div class="step-header"> Send CDBILL To FW  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing01 </div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline">Parallel with step #3 in New Session  </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">   /BSCS_WORK/NK_OPT_SCRIPTS/ALU_BIN/users/Hussein/Billing_UTL/FS_FTP    </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      FS_FTP.sh        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Log</div>
+        <div class="field-value">  Chose #4 Send CDBILL TO FW      </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="Send CDBILL To FS  ">
+    <div class="step-header"> Send CDBILL To FS  </div>
+    <div class="step-fields">
+      <div class="field-row">
+        <div class="field-label">Server</div>
+        <div class="field-value">  Billing 01</div>
+      </div>
+	  <div class="field-row">
+        <div class="field-label">Description</div>
+        <div class="field-value multiline"> After Step #3 & #4 Finished </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Path</div>
+        <div class="field-value">      /BSCS_WORK/NK_OPT_SCRIPTS/ALU_BIN/users/Hussein/Billing_UTL/FS_FTP     </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Script</div>
+        <div class="field-value">      FS_FTP.sh        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Input</div>
+        <div class="field-value">     Chose #5 Send CDBILL To FS     </div>
+      </div>
+      <div class="buttons-row">
+        <button class="start">Start</button>
+        <span class="time-label start-time">Start Time: --:--:--</span>
+        <button class="end">End</button>
+        <span class="time-label end-time">End Time: --:--:--</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ///////////////////////////////////////// History //////////////////////////////////////////-->
+
+<div id="history" class="tab-content" style="display:none;">
+  <div id="history-buttons">
+    <button id="export-csv">Export as CSV</button>
+    <button id="clear-history" style="display: none;">Clear History</button>
+  </div>
+  <table id="history-table">
+    <thead>
+      <tr>
+        <th>Step Name</th>
+        <th>Action</th>
+        <th>Date &amp; Time</th>
+      </tr>
+    </thead>
+    <tbody id="history-tbody">
+      <tr><td colspan="3">No history yet.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tabContents.forEach(tc => tc.style.display = 'none');
+      tab.classList.add('active');
+      const tabId = tab.getAttribute('data-tab');
+      document.getElementById(tabId).style.display = 'block';
+    });
+  });
+
+  // Toggle step fields visibility on step header click
+  document.querySelectorAll('.step-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const fields = header.nextElementSibling;
+      if (fields.style.display === 'block') {
+        fields.style.display = 'none';
+      } else {
+        fields.style.display = 'block';
+      }
+    });
+  });
+
+  // Clear saved start/end times on page load (reset buttons)
+  function clearSavedTimes() {
+    document.querySelectorAll('.step').forEach(step => {
+      const tabId = step.closest('.tab-content').id;
+      const stepKey = step.getAttribute('data-step');
+      localStorage.removeItem(`${tabId}-${stepKey}-start`);
+      localStorage.removeItem(`${tabId}-${stepKey}-end`);
+    });
+  }
+
+  // Load saved times from localStorage and update UI
+  function loadTimes() {
+    document.querySelectorAll('.step').forEach(step => {
+      const tabId = step.closest('.tab-content').id;
+      const stepKey = step.getAttribute('data-step');
+      const startTime = localStorage.getItem(`${tabId}-${stepKey}-start`);
+      const endTime = localStorage.getItem(`${tabId}-${stepKey}-end`);
+      const startTimeElem = step.querySelector('.start-time');
+      const endTimeElem = step.querySelector('.end-time');
+      startTimeElem.textContent = startTime ? `Start Time: ${new Date(parseInt(startTime)).toLocaleTimeString()}` : 'Start Time: --:--:--';
+      endTimeElem.textContent = endTime ? `End Time: ${new Date(parseInt(endTime)).toLocaleTimeString()}` : 'End Time: --:--:--';
+    });
+  }
+
+  // Save time to localStorage and update UI
+  function saveTime(tabId, stepKey, type) {
+    const now = Date.now();
+    localStorage.setItem(`${tabId}-${stepKey}-${type}`, now.toString());
+    addToHistory(tabId, stepKey, type, now);
+    loadTimes();
+    renderHistory();
+  }
+
+  // Add action to history in localStorage and update UI
+  function addToHistory(tabId, stepKey, type, timestamp) {
+    const history = JSON.parse(localStorage.getItem('action-history') || '[]');
+    const action = {
+      stepName: `${tabId} - ${stepKey}`,
+      action: type.charAt(0).toUpperCase() + type.slice(1),
+      dateTime: new Date(timestamp).toLocaleString()
+    };
+    history.push(action);
+    localStorage.setItem('action-history', JSON.stringify(history));
+  }
+
+  // Render history table rows
+  function renderHistory() {
+    const historyTbody = document.getElementById('history-tbody');
+    const history = JSON.parse(localStorage.getItem('action-history') || '[]');
+    if (history.length === 0) {
+      historyTbody.innerHTML = '<tr><td colspan="3">No history yet.</td></tr>';
+      return;
+    }
+    historyTbody.innerHTML = '';
+    history.forEach((entry, index) => {
+      const tr = document.createElement('tr');
+      const tdStep = document.createElement('td');
+      tdStep.textContent = entry.stepName;
+      const tdAction = document.createElement('td');
+      tdAction.textContent = entry.action;
+      const tdDateTime = document.createElement('td');
+      tdDateTime.textContent = entry.dateTime;
+      tr.appendChild(tdStep);
+      tr.appendChild(tdAction);
+      tr.appendChild(tdDateTime);
+      historyTbody.appendChild(tr);
+    });
+  }
+
+  // Export history as CSV
+  function exportHistoryCSV() {
+    const history = JSON.parse(localStorage.getItem('action-history') || '[]');
+    if (history.length === 0) {
+      alert('No history to export.');
+      return;
+    }
+    const csvRows = [];
+    csvRows.push(['Step Name', 'Action', 'Date & Time'].join(','));
+    history.forEach(entry => {
+      const row = [entry.stepName, entry.action, entry.dateTime].map(field => `"${field.replace(/"/g, '""')}"`);
+      csvRows.push(row.join(','));
+    });
+    const csvString = csvRows.join('\n');
+    const blob = new Blob([csvString], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'history.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // Clear history
+  function clearHistory() {
+    if (confirm('Are you sure you want to clear the history?')) {
+      localStorage.removeItem('action-history');
+      renderHistory();
+    }
+  }
+
+  // Attach event listeners to start/end buttons
+  document.querySelectorAll('.step').forEach(step => {
+    const tabId = step.closest('.tab-content').id;
+    const stepKey = step.getAttribute('data-step');
+    const startBtn = step.querySelector('button.start');
+    const endBtn = step.querySelector('button.end');
+
+    startBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      saveTime(tabId, stepKey, 'start');
+    });
+    endBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      saveTime(tabId, stepKey, 'end');
+    });
+  });
+
+  // Attach event listeners to history buttons
+  document.getElementById('export-csv').addEventListener('click', exportHistoryCSV);
+  document.getElementById('clear-history').addEventListener('click', clearHistory);
+
+  // Initialize
+  clearSavedTimes();
+  loadTimes();
+  renderHistory();
+</script>
+
+</body>
+</html>

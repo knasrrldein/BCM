@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+        }
+        .login-header {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .login-form {
+            padding: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #182848;
+        }
+        .input-field {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .input-field:focus {
+            border-color: #4b6cb7;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.2);
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(75, 108, 183, 0.4);
+        }
+        .hidden {
+            display: none;
+        }
+        .dashboard {
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        .error-message {
+            color: #f44336;
+            font-size: 14px;
+            margin-top: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <div class="login-header">
+            <h1 class="text-2xl font-bold"> Login to GSM </h1>
+            <p class="mt-2">Please enter your credentials</p>
+        </div>
+        <div class="login-form">
+            <div class="form-group">
+                <i class="fas fa-user"></i>
+                <select id="userType" class="input-field">
+                    <option value="user"> User</option>
+                    <option value="admin"> Admin </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="password" class="input-field" placeholder="Enter Password">
+            </div>
+            <div id="errorMessage" class="error-message hidden">Invalid password. Please try again.</div>
+            <button id="loginBtn" class="btn mt-6">Login</button>
+        </div>
+    </div>
+
+    <div id="dashboardContainer" class="hidden">
+        <div class="dashboard">
+            <!-- <div class="dashboard-card">
+                <h2 class="text-xl font-bold mb-4" id="welcomeMessage">Welcome!</h2>
+                <p id="dashboardContent">You are logged in as a standard user. Here's your personalized dashboard.</p>
+                <div id="adminContent" class="hidden mt-6">
+                    <h3 class="text-lg font-semibold mb-2">Admin Controls</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-blue-100 p-4 rounded-lg">
+                            <h4 class="font-medium mb-2">User Management</h4>
+                            <p>Manage system users and permissions</p>
+                        </div>
+                        <div class="bg-green-100 p-4 rounded-lg">
+                            <h4 class="font-medium mb-2">System Settings</h4>
+                            <p>Configure application settings</p>
+                        </div>
+                        <div class="bg-purple-100 p-4 rounded-lg">
+                            <h4 class="font-medium mb-2">Reports</h4>
+                            <p>View and analyze system reports</p>
+                        </div>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn mt-6">Logout</button>
+            </div> -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginContainer = document.getElementById('loginContainer');
+            // const dashboardContainer = document.getElementById('dashboardContainer');
+            const loginBtn = document.getElementById('loginBtn');
+            // const logoutBtn = document.getElementById('logoutBtn');
+            const passwordInput = document.getElementById('password');
+            const userTypeSelect = document.getElementById('userType');
+            const errorMessage = document.getElementById('errorMessage');
+            // const welcomeMessage = document.getElementById('welcomeMessage');
+            // const dashboardContent = document.getElementById('dashboardContent');
+            // const adminContent = document.getElementById('adminContent');
+            // Define correct passwords
+            const credentials = {
+                admin: '199292',
+                user: '123456'
+            };
+
+            loginBtn.addEventListener('click', function() {
+                const userType = userTypeSelect.value;
+                const password = passwordInput.value;
+
+                if (password === credentials[userType]) {
+                    // Successful login
+                    // errorMessage.classList.add('hidden');
+                    // loginContainer.classList.add('hidden');
+                    // dashboardContainer.classList.remove('hidden');
+
+                    // Update welcome message
+                    // welcomeMessage.textContent = `Welcome, ${userType.charAt(0).toUpperCase() + userType.slice(1)}!`;
+
+                    // Show admin content if admin
+                    if (userType === 'admin') {
+                        // adminContent.classList.remove('hidden');
+                        window.location.replace ('master.html');
+                    } else {
+                        // adminContent.classList.add('hidden');
+                        // dashboardContent.textContent = 'You are logged in as a standard user. ';
+                        window.location.replace ('slave.html');
+                    }
+                } else {
+                    // Failed login
+                    errorMessage.classList.remove('hidden');
+                    passwordInput.value = '';
+                }
+            });
+
+            // logoutBtn.addEventListener('click', function() {
+            //     // Reset form
+            //     passwordInput.value = '';
+            //     userTypeSelect.value = 'user';
+                
+            //     // Hide dashboard and show login
+            //     dashboardContainer.classList.add('hidden');
+            //     loginContainer.classList.remove('hidden');
+            // });
+
+            // Allow login on Enter key press
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
